@@ -1218,3 +1218,39 @@ must stay OFF on IT-rgarcia for the pipeline's atomic fire). Still to do: user u
 TargetOutboundUserName condition; fix the description that wrongly claims runas doesn't produce this combo)
 and writeups/pass_the_hash.md (indistinguishability finding + Option 3 rationale + DC-side future work);
 restore Defender on IT-rgarcia; remove robert from wazuh group again at session end.
+
+**2026-11-23 (PtH live-verified + major lab outage).** Committed b9eb1b2, pushed. The push run defaulted
+to TECH=kerberoasting (that's the push default) and went green — proved no regression and deployed the
+full local_rules.xml (incl. 100231) via promote, but did NOT test PtH (it polled rule.id=110201). PtH
+needs an explicit workflow_dispatch of technique=pass_the_hash.
+
+Runner troubles, in order: (1) pwsh 7 on IT-rgarcia crashed on launch for every window — "Fatal error.
+Internal CLR error. (0x80131506)" / exit 0xc0000005 — even -NoProfile; Windows PowerShell 5.1 was fine.
+pwsh 7 uses .NET 8/9; a wedged runtime after an update. Fixed by reboot (+ the detect job then ran pwsh
+fine). (2) The reboot reverted the local `auditpol /set Logon success` (domain GPO reapplies on boot) and
+re-enabled Defender. Re-enabled audit; had to disable Defender again. (3) With Defender off, the atomic
+spawned Mimikatz but then "Process Timed out after 120 seconds" - sekurlsa::pth /run:cmd.exe opens an
+interactive cmd that never exits in the non-interactive runner. BUT the 4624 is created when pth starts,
+before that hang: candidate 110231 FIRED at 22:59:22 on the real event (targetOutboundUserName
+Administrator). **PtH is live-verified.** A clean green dispatch is still pending - likely just needs the
+atomic made non-interactive (input command_to_run that exits, or -TimeoutSeconds) so the Fire step does
+not sit 120s; the run may actually have been about to pass when the host died.
+
+Then the host died: Proxmox local-lvm (lvmthin pool `data`) hit 100.00% (Meta% fine at 3.9%), which
+froze every VM on it one by one (4 down). Root cause: thin pool over-committed + accumulated VM snapshots.
+Freed it with `qm delsnapshot` on stale restore points (105 BeforeDockerTerraform, 100 WSUS-04-08-2026,
+100 beforeFixRBACScript, 101 UsersToDepts-DeptsToGroups) - pool 100% -> 78.69%. The DC (VM100 "server",
+UEFI/virtio-scsi) then would not boot: landed in the Windows_Server.iso WinPE which lacked the vioscsi
+driver, so the disk was invisible. `drvload D:\vioscsi\...\vioscsi.inf` made it visible; `chkdsk /f`
+fixed "free space marked as allocated in the volume bitmap" (dirty-shutdown NTFS damage); DC booted.
+Manager VM (105) came back but wazuh-manager failed to start: stale start-script-lock (a DIRECTORY -
+needs `rm -rf`, not rm -f) left by killed starts, plus a slow post-crash start that tripped systemd's 45s
+TimeoutStartSec. Fixed: rm -rf the lock dir + `wazuh-control start` directly (systemctl still shows
+failed - cosmetic; all 9 daemons run and ingest). Lab fully recovered: DC + IT-rgarcia reporting, manager
+ingesting real-time.
+
+NEW action items from this session: (a) clean pass_the_hash dispatch (make the atomic non-interactive
+first); (b) DCSync 100221 is a FALSE POSITIVE on `LOCAL SERVICE` - fired 13x today; needs a reduction
+(negate LOCAL SERVICE / NETWORK SERVICE / SYSTEM, or require a non-service subject); (c) add a local-lvm
+usage alert on the Proxmox host + prune old VM snapshots so the pool never hits 100% again; (d) PtH sigma
++ writeup content still to update (see prior entry).
