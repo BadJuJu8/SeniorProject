@@ -12,9 +12,10 @@ import { backupRule } from './10-backup-rule'
 import { backupCreds } from './11-backup-creds'
 import { backupLimits } from './12-backup-limits'
 import { backupDecisions } from './13-backup-decisions'
+import { finalSlides } from './final'
 
-/** The deck, in order. A slide and its notes live in the same module. */
-export const slides: SlideDef[] = [
+/** The midpoint deck (October 2026), kept for reference. */
+export const midpointSlides: SlideDef[] = [
   cover,
   tools,
   problem,
@@ -29,5 +30,11 @@ export const slides: SlideDef[] = [
   backupLimits,
   backupDecisions,
 ]
+
+/**
+ * The deck that is shown, in order. A slide and its notes live in the same module.
+ * To show the midpoint deck again, set this to `midpointSlides`.
+ */
+export const slides: SlideDef[] = finalSlides
 
 export type { SlideDef }

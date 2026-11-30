@@ -14,6 +14,8 @@ export default defineConfig({
       ciLog: shot('ci-log.png'),
       wazuhAlert: shot('wazuh-alert.png'),
     }),
+    // The demo slide plays public/demo.mp4 when it exists, else shows a "Live demo" placeholder.
+    __DEMO_VIDEO__: JSON.stringify(existsSync(fileURLToPath(new URL('./public/demo.mp4', import.meta.url)))),
   },
   server: { host: '127.0.0.1' },
 })

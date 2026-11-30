@@ -1,0 +1,203 @@
+/* Final-presentation slide layout. Geometry only; colors and type come from tokens. */
+
+/* 01 title */
+.fin-title-block {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 120px;
+}
+.fin-title-sub {
+  max-width: 1400px;
+}
+.fin-title-meta {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  font-size: var(--size-body-sm);
+  line-height: 1.5;
+}
+
+/* 02 intro */
+.content .fin-intro-goal {
+  max-width: 1500px;
+  margin-bottom: 56px;
+}
+.content .fin-intro-label {
+  margin-bottom: 8px;
+}
+.fin-intro-list {
+  max-width: 1500px;
+}
+
+/* 03 pipeline */
+.fin-flow {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  column-gap: 16px;
+}
+.fin-step {
+  padding: 24px 20px;
+  min-height: 330px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.fin-step--accent {
+  border-color: var(--accent);
+}
+.fin-step-num {
+  font-size: var(--size-label);
+  line-height: 1;
+  color: var(--muted);
+}
+.fin-step-name {
+  font-size: 26px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  white-space: nowrap;
+}
+.fin-step--accent .fin-step-name {
+  color: var(--accent);
+}
+.fin-step-desc {
+  font-size: 26px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+.fin-fail {
+  display: flex;
+  gap: 32px;
+  align-items: baseline;
+  margin-top: 32px;
+  font-size: var(--size-table);
+  line-height: 1.3;
+}
+.fin-fail .mono {
+  white-space: nowrap;
+}
+
+/* 05 tools */
+.fin-tools-row {
+  display: grid;
+  grid-template-columns: 560px 1fr;
+  align-items: baseline;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.fin-tools-name {
+  font-size: var(--size-body);
+  line-height: 1.2;
+}
+.fin-tools-why {
+  font-size: var(--size-body);
+  line-height: 1.25;
+  color: var(--muted);
+}
+
+/* 06 rule beside result */
+.fin-rule-cols {
+  display: grid;
+  grid-template-columns: 992px 640px;
+  column-gap: 32px;
+}
+.content .fin-code {
+  margin: 0;
+  padding: 20px;
+  font-size: 18px;
+  line-height: 1.6;
+  white-space: pre;
+  overflow: hidden;
+  color: var(--text);
+  /* show the XML literally: no <!-- or </ ligatures */
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'calt' 0;
+}
+.content .fin-rule-note {
+  margin-top: 16px;
+}
+/* The screenshot is 1152 x 430; show its left 690 px (field names and values) at a readable scale. */
+.content .fin-shot-box {
+  padding: 0;
+  overflow: hidden;
+  height: 399px;
+}
+.fin-shot {
+  display: block;
+  height: 399px;
+  width: auto;
+  max-width: none;
+}
+.fin-shot-callout {
+  margin-top: 24px;
+  font-size: var(--size-body-sm);
+  line-height: 1.4;
+}
+
+/* 07 results */
+.fin-results .table-row {
+  padding: 16px 0;
+}
+.fin-notes {
+  margin-top: 40px;
+}
+.fin-note {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  align-items: baseline;
+  padding: 12px 0;
+  font-size: var(--size-body-sm);
+  line-height: 1.35;
+}
+
+/* 08 demo */
+.fin-demo-video {
+  display: block;
+  height: 620px;
+  max-width: 100%;
+  background: var(--black);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.fin-demo-placeholder {
+  height: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+.fin-demo-live {
+  font-family: var(--font-serif);
+  font-size: var(--size-h1);
+  line-height: 1;
+}
+
+/* 09 thanks and references */
+.content .fin-thanks {
+  margin-bottom: 32px;
+}
+.fin-refs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.fin-ref {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--size-table);
+  line-height: 1.3;
+}
+.fin-ref-url {
+  overflow-wrap: anywhere;
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'calt' 0;
+}
+.fin-note .mono {
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'calt' 0;
+}

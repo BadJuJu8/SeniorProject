@@ -1254,3 +1254,53 @@ first); (b) DCSync 100221 is a FALSE POSITIVE on `LOCAL SERVICE` - fired 13x tod
 (negate LOCAL SERVICE / NETWORK SERVICE / SYSTEM, or require a non-service subject); (c) add a local-lvm
 usage alert on the Proxmox host + prune old VM snapshots so the pool never hits 100% again; (d) PtH sigma
 + writeup content still to update (see prior entry).
+
+### 2026-11-30 - Final presentation prep (presenting Fri 2026-12-04)
+
+Presentation date settled: Friday Dec 4. Format per course guidelines: 7 minutes total = 3 min slides +
+4 min demo; points deducted for running over or under. Final report is NOT due Friday.
+
+Read the two Canvas sample decks (Spring 2023). Flow to copy: Title -> Introduction -> Methodology
+(diagrams) -> Implementation (per-tool, code beside result) -> Future goals -> Thanks -> Demo ->
+References (IEEE, numbered citations on tool slides). One sample embeds a recorded demo video, so a
+recording is an accepted fallback. Samples are ~30 slides for a longer slot - copy the flow, not the length.
+
+Built the final deck: 9 slides in presentation/src/slides/final/ (midpoint slides kept, exported as
+`midpointSlides`). Talk windows total 3:00 across slides 1-7. Exported to
+presentation/final-presentation.pdf. Demo slide plays presentation/public/demo.mp4 when that file exists.
+Still to fill: PROFESSOR and SECTION in final/shared.ts; speaker notes are drafts to reword; reference
+URLs to be opened and checked.
+
+Demo plan (hybrid): a red run already in Gitea history; trigger a kerberoasting run at the start of the
+talk so it runs behind the slides; then show the rule diff, the live run, the Wazuh alert (filter to
+100201 - DCSync FP noise), the red run, the green check. Backup = screen recording of the same flow.
+The full pipeline will not fit in 4 minutes on its own (confirm_alert timeout alone is 240s).
+
+Open before Friday: timed kerberoasting run; pick/create the red run; record the backup video; test the
+VPN from campus Wi-Fi plus a phone hotspot; three timed rehearsals. Deliberately dropped this week:
+clean pass_the_hash dispatch, DCSync LOCAL SERVICE FP, docs cleanup.
+
+Later the same day:
+- Lab check from the manager: all 9 Wazuh daemons up, rules 100201/100211/100221/100231 loaded, DC
+  reporting. local-lvm at 82.9% (310.5 of 374.5 GB) with NO snapshots on any VM (100-109), so that is real
+  disk usage; nothing quick to reclaim. No new snapshots/VMs before Friday; re-check Friday morning.
+- Timed kerberoasting runs: #26 via workflow_dispatch = 1m37s (no rule change, so promote deployed
+  nothing); candidate alert 110201 for svc_sql at 20:55:37 UTC, candidate removed 19s later. Then commit
+  3fde918 ("Kerberoasting: clarify rule 100201 description") pushed through GitHub -> netAdmin -> Gitea:
+  candidate alert 21:29:39, promoted rule on the manager 21:29:56, analysisd restarted 21:30:03.
+  A full run fits inside the 4-minute demo, so the demo is fully live (push at the start of the demo).
+- Gitea titles a run with the head commit's message, not the technique - a dispatch run showed up as
+  "Pass-the-Hash: ...". For the demo, trigger with a commit whose message starts "Kerberoasting:".
+- During a run the alert carries the CANDIDATE id (110201), not 100201 - the Wazuh demo tab must filter
+  on 110201. Wazuh restarts ~20s after promotion; the Wazuh step of the demo is not yet rehearsed.
+- Red run for the demo: #23 (PtH, failed in detect, 5m13s). Still to confirm the failing step is the
+  alert check and not Install tooling. #24 (52s) is probably the pwsh crash - do not use it.
+- Backup video recorded (2:26, Gitea via the Proxmox console, no Wazuh segment) ->
+  presentation/public/demo.mp4, gitignored (300 MB, shows lab screens). It must be copied to the
+  presentation laptop by hand.
+- Deck edits after review: tools slide moved ahead of the pipeline slide; validate described as "tests the
+  rule offline with saved logs of a real attack" (Sigma is linted but never converted or deployed - the
+  Wazuh XML is hand-written); results slide now states the PtH automation challenge (Mimikatz blocked by
+  Defender; the atomic's cmd.exe never exits -> timeout) instead of the 4624 finding. Professor on the
+  title slide: Dr. Alireza Izaddoost. Class: Fridays 5:30 PM, WH F144.
+- Access note: no VPN from the home PC (LAN + plain SSH); the VPN is only for off-site, i.e. Friday.

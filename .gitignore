@@ -41,3 +41,6 @@ heatmap/navigator_layer.json
 inventory.ini
 act_runner
 build/
+
+# -- Presentation: backup demo recording (large, shows lab screens) --
+presentation/public/demo.mp4
