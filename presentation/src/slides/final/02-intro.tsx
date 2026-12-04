@@ -1,7 +1,7 @@
 import { Item, Stagger } from '../../deck'
 import { SlideDef, windowFromNotes } from '../types'
 
-const notes = `0:05 to 0:35. Security teams write detection rules, but most rules are only checked for syntax. Nobody proves they fire on a real attack. My goal was a pipeline that does. Every time I change a rule, a real attack runs in my lab, and the build passes only if that rule raises the alert. Three smaller goals: cover four Active Directory attacks, keep every rule in git, and never let an untested rule reach the live system.`
+const notes = `0:35 to 1:05. Security teams write detection rules, but most rules are only checked for syntax. Nobody proves they fire on a real attack. My goal was a pipeline that does. Every time I change a rule, a real attack runs in my lab, and the build passes only if that rule raises the alert. Three smaller goals: cover four Active Directory attacks, keep every rule in git, and never let an untested rule reach the live system.`
 
 const goals = [
   'Detect four Active Directory credential attacks.',

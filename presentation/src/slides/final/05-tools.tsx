@@ -2,7 +2,7 @@ import { Item, Stagger } from '../../deck'
 import { SlideDef, windowFromNotes } from '../types'
 import { cite, RefKey } from './shared'
 
-const notes = `0:35 to 1:05. The tools. Wazuh is the SIEM; it is free and has an API my tests can query. Sigma is a vendor-neutral rule format, so each detection is portable. Atomic Red Team supplies the scripted attacks, each mapped to MITRE ATT&CK, which is how I name and track every technique. Ansible deploys the rules the same way every time. And Gitea Actions runs the pipeline, self-hosted inside the lab, so no attack traffic ever leaves it.`
+const notes = `0:05 to 0:35. The tools. Wazuh is the SIEM; it is free and has an API my tests can query. Sigma is a vendor-neutral rule format, so each detection is portable. Atomic Red Team supplies the scripted attacks, each mapped to MITRE ATT&CK, which is how I name and track every technique. Ansible deploys the rules the same way every time. And Gitea Actions runs the pipeline, self-hosted inside the lab, so no attack traffic ever leaves it.`
 
 const tools: { name: string; key: RefKey; why: string }[] = [
   { name: 'Wazuh', key: 'wazuh', why: 'Open-source SIEM with an API the tests can query.' },

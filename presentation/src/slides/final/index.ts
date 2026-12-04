@@ -11,4 +11,4 @@ import { demo } from './08-demo'
 import { references } from './09-references'
 
 /** Final presentation: 3:00 of talking (slides 1 to 7), then the demo, then references. */
-export const finalSlides: SlideDef[] = [title, intro, tools5, pipeline, lab, rule, results, demo, references]
+export const finalSlides: SlideDef[] = [title, tools5, intro, pipeline, lab, rule, results, demo, references]
